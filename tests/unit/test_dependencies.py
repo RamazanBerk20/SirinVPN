@@ -4,6 +4,7 @@ import datetime
 import importlib.util
 from pathlib import Path
 import subprocess
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -30,7 +31,7 @@ class DependencyPolicy(unittest.TestCase):
         report = fixture()
         original = copy.deepcopy(report)
         reviewed, blocked = CHECK.review_results(report, 1, ["Cargo.lock"], TODAY)
-        self.assertEqual((len(reviewed), blocked), (13, []))
+        self.assertEqual((len(reviewed), blocked), (len(CHECK.REVIEWS), []))
         self.assertEqual(report, original)
         for change in ("id", "version", "ecosystem", "license", "classification", "severity", "expiry"):
             with self.subTest(change=change):
@@ -87,3 +88,22 @@ class DependencyPolicy(unittest.TestCase):
         with patch.object(CHECK.subprocess, "check_output", side_effect=subprocess.CalledProcessError(1, "go")):
             with self.assertRaises(subprocess.CalledProcessError):
                 CHECK.verify_go_imports()
+
+    def test_curve25519_avx512_disposition_requires_pinned_stable_rustc(self):
+        CHECK.verify_stable_rust_toolchain()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / ".github/workflows").mkdir(parents=True)
+            (root / "rust-toolchain.toml").write_text('[toolchain]\nchannel = "1.97.1"\n')
+            CHECK.verify_stable_rust_toolchain(root)
+
+            (root / "rust-toolchain.toml").write_text('[toolchain]\nchannel = "nightly"\n')
+            with self.assertRaises(AssertionError):
+                CHECK.verify_stable_rust_toolchain(root)
+
+            (root / "rust-toolchain.toml").write_text('[toolchain]\nchannel = "1.97.1"\n')
+            (root / ".github/workflows/ci.yml").write_text(
+                'RUSTFLAGS: "--cfg curve25519_dalek_backend=\\"unstable_avx512\\""\n'
+            )
+            with self.assertRaises(AssertionError):
+                CHECK.verify_stable_rust_toolchain(root)

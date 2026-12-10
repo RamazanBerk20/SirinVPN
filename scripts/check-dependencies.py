@@ -10,8 +10,10 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
+import tomllib
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,9 +21,9 @@ VERSION = "2.6.0"
 DIGEST = "ca69b3d3cd08f889a49dc0a383122f71cc528b83803671df5fd874d97485b108"
 LICENSES = "MIT,Apache-2.0,BSD-2-Clause,BSD-3-Clause,ISC,MPL-2.0,Unicode-3.0,Unlicense,CC0-1.0,AGPL-3.0-only,Zlib,OpenSSL,BSL-1.0,0BSD,MIT-0,OFL-1.1,BlueOak-1.0.0"
 
-# Reviewed 2026-09-27. Exact IDs AND package versions only, never alias expansion.
+# Reviewed 2026-12-10. Exact IDs AND package versions only, never alias expansion.
 # Rationale, scope, mitigation and removal criteria: docs/dependency-policy.md.
-REVIEW_UNTIL = datetime.date(2026, 12, 27)
+REVIEW_UNTIL = datetime.date(2027, 3, 10)
 REVIEWS = {
     "RUSTSEC-2024-0429": ("crates.io", "glib", "0.18.5", "verified backport"),
     "GHSA-wrw7-89jp-8q8g": ("crates.io", "glib", "0.18.5", "verified backport"),
@@ -39,7 +41,29 @@ REVIEWS = {
     "GHSA-qwgh-2vcv-g2f7": ("crates.io", "block-buffer", "0.10.4", "separate cursor field"),
     # Rechecked 2026-10-29 for the x/net 0.62.0 security update; expiry is unchanged.
     "GO-2026-5932": ("Go", "golang.org/x/crypto", "0.58.0", "OpenPGP not imported"),
+    # Added 2026-12-10: pulled by tauri-utils -> serde_with 3.22.0.
+    "RUSTSEC-2026-0543": ("crates.io", "chrono", "0.4.45", "unmaintained"),
+    # Added 2026-12-10: AVX-512 backend in 4.1.3 requires nightly rustc; repo pins stable 1.97.1.
+    "RUSTSEC-2026-0620": ("crates.io", "curve25519-dalek", "4.1.3", "stable toolchain; AVX-512 requires nightly"),
 }
+
+
+def verify_stable_rust_toolchain(root=ROOT):
+    """The curve25519-dalek 4.1.3 AVX-512 backend is unreachable on pinned stable rustc."""
+    toolchain = tomllib.loads((root / "rust-toolchain.toml").read_text())
+    channel = toolchain["toolchain"]["channel"]
+    assert re.fullmatch(r"\d+\.\d+\.\d+", channel), f"RUSTSEC-2026-0620 requires pinned stable rustc, got {channel!r}"
+    configs = [root / ".cargo/config.toml"]
+    workflows = root / ".github/workflows"
+    if workflows.is_dir():
+        configs.extend(sorted(workflows.glob("*.yml")))
+    for path in configs:
+        if not path.is_file():
+            continue
+        text = path.read_text().lower()
+        assert not ("curve25519_dalek_backend" in text and "avx512" in text), (
+            f"{path} enables curve25519-dalek AVX-512 backend; RUSTSEC-2026-0620 requires remediation"
+        )
 
 
 def verify_go_imports():
@@ -102,6 +126,7 @@ def main():
     args = parser.parse_args()
     assert not args.output.exists(), "Use a new output path; raw scan evidence is not overwritten"
     subprocess.run([sys.executable, str(ROOT / "scripts/check-vendored.py")], check=True)
+    verify_stable_rust_toolchain()
     verify_go_imports()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     tool = ROOT / ".cache/remediation-tools/osv-scanner"

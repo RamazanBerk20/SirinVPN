@@ -9,8 +9,8 @@ between reviewed findings and new blockers.
 
 `scripts/check-dependencies.py` now retains the complete raw OSV JSON and its
 exit code, and produces a separate Markdown disposition summary. The gate allows
-only the exact advisory IDs, ecosystems and versions below, **until 27 December
-2026**. Every other advisory or license violation blocks. New aliases are not
+only the exact advisory IDs, ecosystems and versions below, **until 10 March
+2027** (extended from 27 December 2026 after the 10 December 2026 review). Every other advisory or license violation blocks. New aliases are not
 automatically accepted. Scanner errors, absent/incomplete reports, inconsistent
 exit codes, missing lockfiles and unavailable verification tools also fail.
 
@@ -28,6 +28,8 @@ exit codes, missing lockfiles and unavailable verification tools also fail.
 | [RUSTSEC-2026-0372](https://rustsec.org/advisories/RUSTSEC-2026-0372.html) | crates.io `zvariant_derive` 5.15.0 | Same `zbus` 5 dependency chain and maintenance scope. |
 | [GHSA-qwgh-2vcv-g2f7](https://github.com/advisories/GHSA-qwgh-2vcv-g2f7) | crates.io `block-buffer` 0.10.4 | The advisory needs a cursor stored in the buffer's last byte, which a panicking `compress` callback can overwrite. Version 0.10.4 stores the cursor in a separate `pos` field that the callback cannot reach. The only fixed release, 0.12.1, needs the `digest` 0.11 stack, which `sha2`, `argon2` and `ed25519-dalek` do not use yet. |
 | [GO-2026-5932](https://pkg.go.dev/vuln/GO-2026-5932) | Go `golang.org/x/crypto` 0.58.0 | The affected OpenPGP packages are absent from the Android bridge's production import graph. Every scan uses the pinned Go toolchain to run `go list -mod=readonly -deps ./...` for Android arm64 and amd64 with CGO enabled. Importing OpenPGP or any subpackage, or failing to obtain either graph, blocks the scan. |
+| [RUSTSEC-2026-0543](https://rustsec.org/advisories/RUSTSEC-2026-0543.html) | crates.io `chrono` 0.4.45 | Maintenance notice inherited through `tauri-utils` -> `serde_with` 3.22.0. Exact version, `unmaintained` classification and no-severity checks apply. |
+| [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620.html) | crates.io `curve25519-dalek` 4.1.3 | AVX-512 scalar-multiplication defect only; `serial`, `fiat` and `simd` (AVX2) backends are unaffected. In 4.1.3, AVX-512 requires compiling with nightly `rustc`. `verify_stable_rust_toolchain()` enforces the pinned stable toolchain (`1.97.1`) and checks that `.cargo/config.toml` and `.github/workflows/*.yml` do not set an AVX-512 `curve25519_dalek_backend`. Required by `ed25519-dalek` 2.2.0 and `x25519-dalek` 2.0.1 (`^4`). |
 
 On 9 October 2026, the Go disposition was rechecked for `x/crypto` 0.57.0,
 required by the `x/net` 0.60.0 security update. Both Android import graphs still
@@ -83,3 +85,17 @@ this scan. Their lockfile is a copy of `Cargo.lock` plus `libfuzzer-sys` and
 `arbitrary`. `libfuzzer-sys` bundles LLVM libFuzzer under
 `(MIT OR Apache-2.0) AND NCSA`, and NCSA is not on the license allowlist, so no
 workspace crate may depend on it; the license scan of `Cargo.lock` would block it.
+
+On 10 December 2026 the blocking advisories were cleared by updating `cookie`
+to `0.18.3` (`RUSTSEC-2026-0594`, `GHSA-8wcq-xq25-7fhm`), `libz-sys` to
+`1.1.33` (`RUSTSEC-2026-0544`), `serde_json` to `1.0.157`
+(`RUSTSEC-2026-0649`, `RUSTSEC-2026-0650`), `snow` to `0.10.3`
+(`RUSTSEC-2026-0626`, which also moved `snow` to `curve25519-dalek` `5.1.0`),
+`url` to `2.5.9` (`RUSTSEC-2026-0592`), `cross-spawn` to `7.1.2`
+(`GHSA-ghv9-86vm-4v8m`, `GHSA-m6qr-m48x-3xhh`, `GHSA-w3gc-668g-rf8f`), and
+`minimatch` (via `apps/desktop/.pnpmfile.cjs`) to `11.0.10`
+(`GHSA-c859-jr93-m5j4`, `GHSA-cf2h-pxjq-68xw`, `GHSA-hqmv-qgp3-jx75`).
+Dispositions were added for `chrono` `0.4.45` (`RUSTSEC-2026-0543`,
+unmaintained) and `curve25519-dalek` `4.1.3` (`RUSTSEC-2026-0620`, gated by
+`verify_stable_rust_toolchain()` until `ed25519-dalek` and `x25519-dalek` adopt
+`curve25519-dalek` `5.1.0+`), and the review expiry was updated to 10 March 2027.
