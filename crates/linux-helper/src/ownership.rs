@@ -477,8 +477,11 @@ impl<R: CommandRunner> LinuxNetworkHelper<R> {
             fs::Permissions::from_mode(0o711),
         )
         .map_err(|_| HelperError::PersistentProtectionUnavailable)?;
-        let spec = serde_json::to_vec(&enforcement::GuardSpec::for_request(&state.request))
-            .map_err(|_| HelperError::PersistentProtectionUnavailable)?;
+        let spec = serde_json::to_vec(
+            &enforcement::GuardSpec::for_request(&state.request)
+                .with_boot_id(self.runner.boot_id()),
+        )
+        .map_err(|_| HelperError::PersistentProtectionUnavailable)?;
         write_public_file(&self.guard_spec_path(), &spec)
             .map_err(|_| HelperError::PersistentProtectionUnavailable)?;
         let path = self.persistent_path();

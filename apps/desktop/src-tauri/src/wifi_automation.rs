@@ -241,6 +241,16 @@ fn inspect(app: &tauri::AppHandle, entry: &mut NetworkEntry) -> Result<Automatio
     let preferences = app
         .state::<connection_preferences::ConnectionPreferenceStore>()
         .get(id)?;
+    #[cfg(target_os = "linux")]
+    {
+        let profile = find_profile(&paths, &id.to_string())?;
+        if matches!(
+            paths.secret_store().get(&profile.identity_reference),
+            Err(sirinvpn_core::SecretStoreError::Unavailable(_))
+        ) {
+            return Ok(AutomationStatus::NeedsAttention);
+        }
+    }
     // Save the entry before attempting: cancellation or missing authorization cannot
     // create repeated prompts, or undo a later explicit disconnect on this network.
     entry.attempted = true;

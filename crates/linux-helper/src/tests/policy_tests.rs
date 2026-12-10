@@ -23,8 +23,12 @@ struct PolicyRunner {
     wireguard_port_taken: Arc<AtomicBool>,
     /// Resolvers `resolvectl dns` reports to the helper.
     resolvers: Arc<Mutex<Vec<u8>>>,
+    boot_id: Arc<Mutex<Option<String>>>,
 }
 impl CommandRunner for PolicyRunner {
+    fn boot_id(&self) -> Option<String> {
+        self.boot_id.lock().unwrap().clone()
+    }
     fn tunnel_probe(&self, _: Ipv4Addr, _: Ipv4Addr) -> bool {
         self.base.latest_handshake_unix.load(Ordering::SeqCst) > 0
     }
@@ -147,6 +151,7 @@ fn runner() -> PolicyRunner {
             emulate_tunnel: true,
             ..Default::default()
         },
+        boot_id: Arc::new(Mutex::new(Some("boot-1".to_owned()))),
         ..Default::default()
     }
 }

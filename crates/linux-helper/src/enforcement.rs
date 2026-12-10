@@ -303,6 +303,10 @@ pub(super) struct GuardSpec {
     /// then blocks the whole host as before.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     selected_routes: Option<SelectedRoutesGuard>,
+    /// Kernel boot ID when the session was saved. Absent in specs from older helpers,
+    /// which fail closed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(super) boot_id: Option<String>,
 }
 
 /// What a SelectedRoutes guard drops; everything else it accepts. Both are already in the
@@ -328,7 +332,24 @@ impl GuardSpec {
                 dns_address: request.dns_address,
                 included_routes: request.routing.included_routes.clone(),
             }),
+            boot_id: None,
         }
+    }
+
+    pub(super) fn with_boot_id(mut self, boot_id: Option<String>) -> Self {
+        self.boot_id = boot_id;
+        self
+    }
+
+    /// A session without `connect_on_startup` installs no boot guard and enables no boot
+    /// supervisor. Once the kernel boot ID changes, prior-boot nftables and routes are gone.
+    pub(super) fn ended_by_reboot(&self, current_boot_id: Option<&str>) -> bool {
+        !self.policy.connect_on_startup
+            && self
+                .boot_id
+                .as_deref()
+                .zip(current_boot_id)
+                .is_some_and(|(saved, current)| saved != current)
     }
 
     pub(super) fn blocks_at_boot(&self) -> bool {

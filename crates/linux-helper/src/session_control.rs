@@ -9,6 +9,9 @@ impl<R: CommandRunner> LinuxNetworkHelper<R> {
 
     /// Restart from the root-owned, acknowledged configuration, never UI drafts.
     pub fn reconnect_session(&self, server_id: ServerId) -> Result<LocalTunnelStatus, HelperError> {
+        if !self.state_path().exists() {
+            return self.resume(server_id);
+        }
         let desired = self.read_persistent()?;
         if desired.request.server_id != server_id || desired.request.policy.is_none() {
             return Err(HelperError::ActivePolicy);
@@ -119,7 +122,21 @@ impl<R: CommandRunner> LinuxNetworkHelper<R> {
     pub fn disconnect_session(&self, expected: ServerId) -> Result<LocalTunnelStatus, HelperError> {
         let _lock = self.lock_operations()?;
         self.ensure_ownership()?;
-        if self.read_state()?.server_id != expected {
+        let active_server = if self.state_path().exists() {
+            self.read_state()?.server_id
+        } else if self.persistent_path().exists() {
+            self.read_guard_spec()
+                .map(|spec| spec.server_id)
+                .or_else(|| {
+                    self.read_persistent()
+                        .ok()
+                        .map(|saved| saved.request.server_id)
+                })
+                .ok_or(HelperError::ActivePolicy)?
+        } else {
+            return Err(HelperError::ActivePolicy);
+        };
+        if active_server != expected {
             return Err(HelperError::ActivePolicy);
         }
         self.guard_is_absent()?;
@@ -135,6 +152,9 @@ impl<R: CommandRunner> LinuxNetworkHelper<R> {
             .map_err(|_| HelperError::NetworkOperationFailed)?;
         self.remove_persistent()
             .map_err(|_| HelperError::NetworkOperationFailed)?;
+        let _ = self
+            .runner
+            .run("systemctl", &["stop", KILL_SWITCH_UNIT], None);
         self.runner
             .run(
                 "systemctl",

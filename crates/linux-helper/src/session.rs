@@ -133,9 +133,15 @@ impl<R: CommandRunner> LinuxNetworkHelper<R> {
             return state.session();
         }
         match self.read_guard_spec() {
-            Some(spec) if self.persistent_path().exists() => Session::SavedIntent {
-                server_id: spec.server_id,
-            },
+            Some(spec) if self.persistent_path().exists() => {
+                if spec.ended_by_reboot(self.runner.boot_id().as_deref()) {
+                    Session::Idle
+                } else {
+                    Session::SavedIntent {
+                        server_id: spec.server_id,
+                    }
+                }
+            }
             _ => Session::Idle,
         }
     }

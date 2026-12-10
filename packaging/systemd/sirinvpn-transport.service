@@ -1,6 +1,6 @@
 [Unit]
 Description=SirinVPN authenticated local transport relay
-After=network-online.target
+After=network.target
 
 [Service]
 Type=notify

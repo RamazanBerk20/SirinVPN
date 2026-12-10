@@ -68,12 +68,23 @@ pub trait CommandRunner {
     ) -> Result<Vec<u8>> {
         self.output(program, arguments)
     }
+    /// Kernel boot identifier (`/proc/sys/kernel/random/boot_id`), constant within a boot
+    /// and fresh after every reboot. `None` fails closed.
+    fn boot_id(&self) -> Option<String> {
+        None
+    }
 }
 
 #[derive(Clone, Copy)]
 pub struct SystemRunner;
 
 impl CommandRunner for SystemRunner {
+    fn boot_id(&self) -> Option<String> {
+        fs::read_to_string("/proc/sys/kernel/random/boot_id")
+            .ok()
+            .map(|id| id.trim().to_owned())
+            .filter(|id| !id.is_empty())
+    }
     fn kick_tunnel(&self, source: Ipv4Addr, destination: Ipv4Addr) {
         let send = || -> io::Result<()> {
             let socket = socket2::Socket::new(
