@@ -1378,14 +1378,14 @@
         "runtime_sha256": "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46"
       },
       {
-        "repository": "linuxdeploy/linuxdeploy-plugin-gtk",
-        "commit": "7a3fbc31a9e5075073ff8790f26effbac5f84453",
+        "repository": "tauri-apps/linuxdeploy-plugin-gtk",
+        "commit": "dda522bce37387f1b853d9095713bfaa924c8423",
         "path": "packaging/third-party/GTK-hook-LICENSE.txt",
-        "url": "https://raw.githubusercontent.com/linuxdeploy/linuxdeploy-plugin-gtk/7a3fbc31a9e5075073ff8790f26effbac5f84453/LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/tauri-apps/linuxdeploy-plugin-gtk/dda522bce37387f1b853d9095713bfaa924c8423/LICENSE.txt",
         "sha256": "0718f6cadf38d2662f397591b777884c5389e65b9919aae6aca2bea87a52eac4",
         "appdir_path": "apprun-hooks/linuxdeploy-plugin-gtk.sh",
-        "bundled_sha256": "57f6858cdb3709e843d462f7246a09d661af7e7f1caa0f4f533605eea46a77aa",
-        "basis": "The cached plugin source matches publisher Git blob e274632a440985239e0d1f419a4f3f32067463f3; generated hook bytes recorded separately."
+        "bundled_sha256": "8d79a3a79b35629cd47fd570f6d89f37294e534555ab067be0d96b34d2937d82",
+        "basis": "The plugin source matches publisher Git blob 7735e3a962b66fc8010311da41daeb7c2e0bd369; generated hook bytes recorded separately."
       }
     ]
   }
