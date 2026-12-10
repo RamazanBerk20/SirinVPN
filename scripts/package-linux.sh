@@ -20,9 +20,9 @@ trap 'exit 143' TERM
 
 prepare_appimage_runtime() {
   [ "$(uname -m)" = x86_64 ] || { echo "The reviewed AppImage runtime is x86_64 only" >&2; return 1; }
-  # Match the reviewed type2 runtime at commit 75849dc. The upstream continuous
+  # Match the reviewed type2 runtime at commit fedfad5. The upstream continuous
   # asset may advance; a changed download must fail until explicitly reviewed.
-  SIRINVPN_RUNTIME_SHA256=1cc49bcf1e2ccd593c379adb17c9f85a36d619088296504de95b1d06215aebbf
+  SIRINVPN_RUNTIME_SHA256=617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46
   LDAI_RUNTIME_FILE="${XDG_CACHE_HOME:-"$HOME/.cache"}/tauri/runtime-x86_64-$SIRINVPN_RUNTIME_SHA256"
   if [ ! -f "$LDAI_RUNTIME_FILE" ]; then
     curl --ipv4 --fail --location --retry 2 --connect-timeout 10 --max-time 120 \
