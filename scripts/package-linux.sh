@@ -177,6 +177,9 @@ install -m 0644 "$SIRINVPN_TRAY_LIBRARY" "$BIN_DIR/libayatana-appindicator3.so.1
 cd "$DESKTOP_DIR"
 if [ "${SIRINVPN_DEPENDENCIES_READY:-0}" != 1 ]; then
   pnpm install --frozen-lockfile
+else
+  # pnpm 11 checks before every script and would reinstall for this container's store.
+  export pnpm_config_verify_deps_before_run=false
 fi
 pnpm test
 pnpm build
