@@ -17,6 +17,11 @@ updates:
         applies-to: security-updates
         patterns: ["*"]
     ignore:
+      # Other crates already lock the next version, so a lockfile-only update fails the whole run.
+      - dependency-name: base64
+        versions: [">=0.23.0"]
+      - dependency-name: sha2
+        versions: [">=0.11.0"]
       # Tauri 2.13 needs GTK 0.19, which drops the reviewed glib backport.
       - dependency-name: tauri
         versions: [">=2.13.0"]
