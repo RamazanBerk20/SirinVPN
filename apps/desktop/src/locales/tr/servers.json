@@ -19,6 +19,7 @@
   "rename": {
     "title": "Sunucuyu yeniden adlandır",
     "description": "Yeni ad yalnızca bu cihazda kaydedilir.",
+    "descriptionShared": "Yeni ad diğer cihazlarınızda da görünür.",
     "label": "Sunucu adı",
     "save": "Adı kaydet"
   },
@@ -34,5 +35,30 @@
   "manageHint": "Kenar çubuğundan sunucular arasında geçiş yapın. Sunucuları buradan yeniden adlandırabilir, favorilere ekleyebilir veya bakımını yapabilirsiniz.",
   "manageHintNarrow": "Sunucularınızı buradan değiştirin, yeniden adlandırın, favorilere ekleyin veya bakımını yapın.",
   "switch": "Değiştir",
-  "switchTo": "{{name}} sunucusuna geç"
+  "switchTo": "{{name}} sunucusuna geç",
+  "sync": {
+    "title": "Cihazlar arası senkron",
+    "summary": "Kendi cihazlarınız, sunucu adlarını ve erişimini ortak kullandıkları bir sunucu üzerinden paylaşır.",
+    "received": "“{{name}}” diğer cihazınızdan geldi. Sunucular sayfasından ekleyin.",
+    "waiting": "{{device}}, Sunucular sayfasında onayınızı bekliyor.",
+    "from": "{{host}} · Gönderen: {{device}}",
+    "unknownDevice": "diğer cihazınız",
+    "compareSender": "{{device}} üzerinde bu kodun göründüğünü kontrol edin:",
+    "disconnectFirst": "Bu sunucuyu eklemek için bağlantıyı kesin.",
+    "openError": "Gelen sunucu açılamadı. Yeniden deneyin.",
+    "dismiss": "Yok say",
+    "state": {
+      "prepare": "{{device}} için erişim hazırlamak üzere {{name}} sunucusuna bir kez bağlanın.",
+      "deliver": "{{name}} hazır. Göndermek için {{device}} ile ortak bir sunucuya bağlanın.",
+      "sent": "{{name}} gönderildi. {{device}} üzerinde ekleyin."
+    },
+    "complete": "Yönettiğiniz tüm sunucular bu cihazda var.",
+    "stop": "Paylaşımı durdur",
+    "lacks": "Eksik sunucular: {{names}}",
+    "compareDevice": "Yalnızca {{device}} bu kodu gösteriyorsa onaylayın:",
+    "approve": "Cihazı onayla",
+    "ownCode": "Bu cihazın kodu:",
+    "unsupported": "Senkron için şu sunucuların yazılımını güncelleyin: {{names}}.",
+    "failed": "Şu anda senkronize edilemedi. Yeniden denenecek."
+  }
 }

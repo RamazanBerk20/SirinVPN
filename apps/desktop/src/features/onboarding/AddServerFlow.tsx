@@ -28,11 +28,13 @@ export function AddServerFlow({
   onAdded,
   compact = false,
   initialMode,
+  initialCode,
 }: {
   /** `next` asks the app to open a page for the new server, e.g. Keys & recovery after setup. */
   onAdded: (profile: ServerProfile, next?: SetupNext) => Promise<void>;
   compact?: boolean;
   initialMode?: "provision" | "join" | "backup";
+  initialCode?: string;
 }) {
   // Both layouts start on the described list of ways to add a server; a tray or restore request opens one directly.
   const [mode, setMode] = useState<Mode | null>(initialMode ?? null);
@@ -42,7 +44,7 @@ export function AddServerFlow({
   const [setupStep, setSetupStep] = useState<SetupStep>("details");
   const flow = mode === "provision" ? <SetupFlow onComplete={(result, next) => onAdded(result.profile, next)} compact={compact} onStepChange={setSetupStep} />
     : mode === "hetzner" ? <HetznerFlow onComplete={(result, next) => onAdded(result.profile, next)} onDone={() => choose(null)} onStepChange={setSetupStep} compact={compact} />
-    : mode === "join" ? <JoinFlow onComplete={onAdded} compact={compact} />
+    : mode === "join" ? <JoinFlow onComplete={onAdded} compact={compact} initialCode={initialCode} />
     : mode === "recovery" ? <RecoverAccessFlow onComplete={onAdded} compact={compact} />
     : mode === "backup" ? <ImportBackupFlow onComplete={onAdded} compact={compact} /> : null;
   const current = choices.find(choice => choice.id === mode);

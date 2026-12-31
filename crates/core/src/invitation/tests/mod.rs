@@ -25,7 +25,7 @@ fn server_identity() -> (String, String) {
     (certificate.pem(), key.serialize_pem())
 }
 
-fn signed_response(
+pub(crate) fn signed_response(
     profile: &ServerProfile,
     request: &InvitationCreateRequest,
     server_private_key: &str,
@@ -77,7 +77,7 @@ fn signed_response(
     }
 }
 
-fn owner_profile() -> (ServerProfile, String) {
+pub(crate) fn owner_profile() -> (ServerProfile, String) {
     let (certificate, private_key) = server_identity();
     let owner = LocalIdentity::generate("Owner").unwrap();
     (

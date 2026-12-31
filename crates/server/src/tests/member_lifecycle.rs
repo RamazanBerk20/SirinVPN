@@ -6,6 +6,7 @@ mod dns_blocklist;
 mod people;
 mod policy_enrollment;
 mod recovery;
+mod server_sync;
 mod subnet_routes;
 mod throttle;
 mod wireguard_devices;

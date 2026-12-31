@@ -19,6 +19,7 @@
   "rename": {
     "title": "Server umbenennen",
     "description": "Der neue Name wird nur auf diesem Gerät gespeichert.",
+    "descriptionShared": "Der neue Name erscheint auch auf deinen anderen Geräten.",
     "label": "Servername",
     "save": "Namen speichern"
   },
@@ -34,5 +35,30 @@
   "manageHint": "Wechsle Server in der Seitenleiste. Hier kannst du sie umbenennen, als Favorit markieren oder warten.",
   "manageHintNarrow": "Hier wechselst, benennst, markierst oder wartest du deine Server.",
   "switch": "Wechseln",
-  "switchTo": "Zu {{name}} wechseln"
+  "switchTo": "Zu {{name}} wechseln",
+  "sync": {
+    "title": "Geräte synchronisieren",
+    "summary": "Deine eigenen Geräte teilen Servernamen und Zugänge über einen gemeinsam genutzten Server.",
+    "received": "„{{name}}“ kam von deinem anderen Gerät. Füge ihn auf der Seite „Server“ hinzu.",
+    "waiting": "{{device}} wartet auf der Seite „Server“ auf deine Freigabe.",
+    "from": "{{host}} · Von {{device}}",
+    "unknownDevice": "deinem anderen Gerät",
+    "compareSender": "Prüfe, ob dort derselbe Code angezeigt wird ({{device}}):",
+    "disconnectFirst": "Trenne die Verbindung, um diesen Server hinzuzufügen.",
+    "openError": "Der empfangene Server konnte nicht geöffnet werden. Versuche es erneut.",
+    "dismiss": "Verwerfen",
+    "state": {
+      "prepare": "Verbinde dich einmal mit {{name}}, um den Zugang für {{device}} vorzubereiten.",
+      "deliver": "{{name}} ist bereit. Verbinde dich zum Senden mit einem Server, den auch {{device}} nutzt.",
+      "sent": "{{name}} wurde gesendet. Füge ihn auf {{device}} hinzu."
+    },
+    "complete": "Hat alle Server, die du verwaltest.",
+    "stop": "Teilen beenden",
+    "lacks": "Es fehlen: {{names}}",
+    "compareDevice": "Nur freigeben, wenn {{device}} diesen Code anzeigt:",
+    "approve": "Gerät freigeben",
+    "ownCode": "Code dieses Geräts:",
+    "unsupported": "Aktualisiere die Serversoftware auf {{names}}, um dort zu synchronisieren.",
+    "failed": "Synchronisieren gerade nicht möglich. Es wird erneut versucht."
+  }
 }

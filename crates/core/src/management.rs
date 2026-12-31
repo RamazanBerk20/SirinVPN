@@ -20,6 +20,7 @@ use std::{
 use thiserror::Error;
 use zeroize::Zeroizing;
 
+mod server_sync;
 mod status_stream;
 pub use status_stream::ManagementStatusStream;
 
@@ -54,6 +55,8 @@ pub enum ManagementError {
     StatusStreamingUnsupported,
     #[error("this VPS does not support the speed test yet")]
     SpeedTestUnsupported,
+    #[error("this VPS does not support server sync yet")]
+    ServerSyncUnsupported,
     #[error("the server rejected the request ({code:?}): {message}")]
     RequestRejected { code: ErrorCode, message: String },
 }
@@ -875,4 +878,4 @@ impl ManagementClient {
 const MAX_MANAGEMENT_RESPONSE_BYTES: usize = 1024 * 1024;
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

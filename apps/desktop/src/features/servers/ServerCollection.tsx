@@ -6,8 +6,9 @@ import { ActionMenu } from "../../components/ActionMenu";
 import { CopyValue } from "../../components/CopyValue";
 import { notify } from "../../components/Toasts";
 import { InlineError } from "../../components/ui";
+import { ServerSync } from "./ServerSync";
 import { describeConnection } from "../connection/connectionState";
-import type { LocalTunnelStatus, ServerProfile } from "../../types";
+import type { LocalTunnelStatus, ServerProfile, ServerSyncOverview } from "../../types";
 import { errorMessage } from "../../lib/errors";
 import { isAndroid } from "../../platform";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -28,6 +29,9 @@ export function ServerCollection({
   onInspect,
   onAdd,
   onChanged,
+  sync,
+  onSyncChanged,
+  onAddShared,
 }: {
   servers: ServerProfile[];
   selectedId?: string;
@@ -36,6 +40,9 @@ export function ServerCollection({
   onInspect: (id: string) => void;
   onAdd: () => void;
   onChanged: () => Promise<void>;
+  sync: ServerSyncOverview | null;
+  onSyncChanged: () => Promise<void>;
+  onAddShared: (code: string) => void;
 }) {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -151,8 +158,9 @@ export function ServerCollection({
           );
         })}
       </div>
+      {sync && <ServerSync overview={sync} servers={servers} disconnected={local.state === "disconnected"} onAdd={onAddShared} onChanged={onSyncChanged} />}
       <Dialog.Root open={Boolean(renaming)} onOpenChange={open => { if (!open && !busy) setRenaming(null); }}>
-        <Dialog.Portal><Dialog.Overlay className="dialog-overlay" /><DialogContent heading={t("servers.rename.title")} description={t("servers.rename.description")} closeDisabled={busy}>
+        <Dialog.Portal><Dialog.Overlay className="dialog-overlay" /><DialogContent heading={t("servers.rename.title")} description={t(renaming && (renaming.role === "owner" || renaming.administrator) ? "servers.rename.descriptionShared" : "servers.rename.description")} closeDisabled={busy}>
           <form onSubmit={event => { event.preventDefault(); if (renaming) void edit(renaming, undefined, draftName); }}>
             <label className="field"><span>{t("servers.rename.label")}</span><input value={draftName} maxLength={128} onChange={event => setDraftName(event.target.value)} /></label>
             {error && <InlineError message={error} />}

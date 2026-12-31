@@ -52,6 +52,7 @@ mod member_lifecycle;
 use member_lifecycle::*;
 mod recovery;
 use recovery::*;
+mod server_sync;
 mod identity;
 use identity::*;
 mod application_routing;
@@ -220,6 +221,10 @@ fn run_inner() -> tauri::Result<()> {
             release_update::restart_app,
             list_servers,
             update_server_presentation,
+            server_sync::sync_servers,
+            server_sync::trust_sync_device,
+            server_sync::shared_server_code,
+            server_sync::dismiss_shared_server,
             probe_host_key,
             ssh_trust::inspect_ssh_host,
             ssh_trust::trust_ssh_host,

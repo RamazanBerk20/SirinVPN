@@ -19,6 +19,7 @@
   "rename": {
     "title": "Cambiar nombre del servidor",
     "description": "El nuevo nombre solo se guarda en este dispositivo.",
+    "descriptionShared": "El nuevo nombre también aparece en tus otros dispositivos.",
     "label": "Nombre del servidor",
     "save": "Guardar nombre"
   },
@@ -34,5 +35,30 @@
   "manageHint": "Cambia de servidor en la barra lateral. Aquí puedes cambiarles el nombre, marcarlos como favoritos o mantenerlos.",
   "manageHintNarrow": "Cambia, renombra, marca como favorito o mantén tus servidores aquí.",
   "switch": "Cambiar",
-  "switchTo": "Cambiar a {{name}}"
+  "switchTo": "Cambiar a {{name}}",
+  "sync": {
+    "title": "Sincronizar dispositivos",
+    "summary": "Tus dispositivos comparten nombres y acceso a servidores a través de un servidor que usan ambos.",
+    "received": "«{{name}}» llegó de tu otro dispositivo. Añádelo en la página Servidores.",
+    "waiting": "{{device}} espera tu aprobación en la página Servidores.",
+    "from": "{{host}} · De {{device}}",
+    "unknownDevice": "tu otro dispositivo",
+    "compareSender": "Comprueba que {{device}} muestra este código:",
+    "disconnectFirst": "Desconéctate para añadir este servidor.",
+    "openError": "No se pudo abrir el servidor recibido. Inténtalo de nuevo.",
+    "dismiss": "Descartar",
+    "state": {
+      "prepare": "Conéctate una vez a {{name}} para preparar el acceso de {{device}}.",
+      "deliver": "{{name}} está listo. Para enviarlo, conéctate a un servidor que también use {{device}}.",
+      "sent": "{{name}} se ha enviado. Añádelo en {{device}}."
+    },
+    "complete": "Tiene todos los servidores que administras.",
+    "stop": "Dejar de compartir",
+    "lacks": "Le faltan: {{names}}",
+    "compareDevice": "Aprueba solo si {{device}} muestra este código:",
+    "approve": "Aprobar dispositivo",
+    "ownCode": "Código de este dispositivo:",
+    "unsupported": "Actualiza el software del servidor en {{names}} para sincronizar allí.",
+    "failed": "No se pudo sincronizar ahora. Se volverá a intentar."
+  }
 }

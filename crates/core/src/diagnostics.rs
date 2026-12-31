@@ -457,7 +457,8 @@ pub fn management_failure(error: &ManagementError) -> DiagnosticCheck {
         ),
         ManagementError::ProtocolMismatch
         | ManagementError::StatusStreamingUnsupported
-        | ManagementError::SpeedTestUnsupported => (
+        | ManagementError::SpeedTestUnsupported
+        | ManagementError::ServerSyncUnsupported => (
             text(
                 "management_incompatible",
                 "The VPS management protocol is incompatible. Update the app and VPS to compatible versions.",

@@ -19,6 +19,7 @@
   "rename": {
     "title": "서버 이름 변경",
     "description": "새 이름은 이 기기에만 저장됩니다.",
+    "descriptionShared": "새 이름은 다른 내 기기에도 표시됩니다.",
     "label": "서버 이름",
     "save": "이름 저장"
   },
@@ -34,5 +35,30 @@
   "manageHint": "사이드바에서 서버를 전환하세요. 여기에서 이름을 바꾸거나 즐겨찾기에 추가하거나 관리할 수 있습니다.",
   "manageHintNarrow": "여기에서 서버를 전환하고, 이름을 바꾸고, 즐겨찾기에 추가하고, 관리하세요.",
   "switch": "전환",
-  "switchTo": "{{name}}(으)로 전환"
+  "switchTo": "{{name}}(으)로 전환",
+  "sync": {
+    "title": "기기 간 동기화",
+    "summary": "내 기기끼리 함께 사용하는 서버를 통해 서버 이름과 접근 권한을 공유합니다.",
+    "received": "다른 기기에서 “{{name}}” 서버가 도착했습니다. 서버 페이지에서 추가하세요.",
+    "waiting": "{{device}} 기기가 서버 페이지에서 승인을 기다리고 있습니다.",
+    "from": "{{host}} · 보낸 기기: {{device}}",
+    "unknownDevice": "다른 기기",
+    "compareSender": "{{device}} 기기에 이 코드가 표시되는지 확인하세요:",
+    "disconnectFirst": "이 서버를 추가하려면 연결을 끊으세요.",
+    "openError": "받은 서버를 열지 못했습니다. 다시 시도하세요.",
+    "dismiss": "무시",
+    "state": {
+      "prepare": "{{device}} 기기의 접근을 준비하려면 {{name}} 서버에 한 번 연결하세요.",
+      "deliver": "{{name}} 준비가 끝났습니다. 보내려면 {{device}} 기기도 사용하는 서버에 연결하세요.",
+      "sent": "{{name}} 서버를 보냈습니다. {{device}} 기기에서 추가하세요."
+    },
+    "complete": "관리하는 서버가 모두 있습니다.",
+    "stop": "공유 중지",
+    "lacks": "없는 서버: {{names}}",
+    "compareDevice": "{{device}} 기기에 이 코드가 표시될 때만 승인하세요:",
+    "approve": "기기 승인",
+    "ownCode": "이 기기의 코드:",
+    "unsupported": "동기화하려면 {{names}}의 서버 소프트웨어를 업데이트하세요.",
+    "failed": "지금은 동기화하지 못했습니다. 다시 시도합니다."
+  }
 }

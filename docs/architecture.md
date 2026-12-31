@@ -174,6 +174,18 @@ Pairs let two devices reach each other beyond the mutual-access switch, both way
 
 The VPS keeps the platform each app device runs on (`linux`, `windows` or `android`), only for its icon in the device list, so a rename keeps it. The platforms live in `device-platforms.json` beside the authorization document, not in it, so recording one is a single atomic file write under the authorization lock: no authorization commit, containment, WireGuard change or recovery state. Every load of the document reads the file back; a missing, unreadable or oversized file, unknown values and entries for removed devices only lose icons, and each write keeps only current devices. An invitation enrollment sends the platform, and the VPS records it after the enrollment commit, ignoring any failure; an older VPS ignores the field. SSH provisioning and Owner recovery do not send it (older servers reject unknown recovery fields). Instead, when the app reads the device list and its own device has no platform, it reports one with `PUT /v1/device-platform` if `/v1/configuration` advertises `device_platforms_enabled`, at most once per device per app run. The request names no device: the VPS records the caller's own and accepts only the three known values. WireGuard-only devices have none and keep the name-based icon. See [the migration note](release-candidate.md#device-platform-migration).
 
+## Server sync
+
+Every VPS is independent and its management API is reachable only through its own tunnel, so nothing central knows a person's servers. Instead, a device that manages server B leaves access to B for the same person's other device on a server both of them use.
+
+- **Keys.** Each device has one X25519 sync key, kept in the credential store and used on all its servers. It publishes the public half with `PUT /v1/server-sync/key`; the VPS shows a person only their own devices' keys.
+- **Approval.** The VPS supplies the device list, so a compromised one could list a false device. Nothing is shared until the person compares a 20-digit code (64 bits of the key's hash) on both screens and approves the device. A device that leaves any server loses the approval and everything waiting for it.
+- **Access.** While connected to B, an Owner or Admin device creates an ordinary single-use join code for its own person and seals it with XChaCha20-Poly1305 to the approved key. Both devices' long-term keys enter the derivation, so opening it also proves the sender. The sealed code waits on the sending device until it is connected to a shared server, then in that VPS's mailbox until the other device collects it. It expires with the join code.
+- **Adding.** The receiving device lists the server and shows the sender's code unless it already approved the sender. Adding it is the normal join flow, with its own checks; no profile or key is copied and nothing joins by itself.
+- **Names.** The VPS keeps one shared server name. A name changed there since the last sync wins; otherwise an Owner's or Admin's local rename is published. A Member's rename stays on that device.
+
+The VPS part is `server-sync.json` beside the authorization document, like the device platforms: it grants nothing, and losing it loses only the shared name and undelivered shares. It holds at most 16 shares per person and 128 in total. The app syncs on connecting, after a rename or approval, and every minute while visible. An older VPS has no such endpoint, and the Servers page asks to update it. Removing a server is not synced. See [the migration note](release-candidate.md#server-sync-migration).
+
 ## Data plane and protection
 
 The VPS uses `sirinvpn0` and `10.77.0.1/24`; the first Owner uses

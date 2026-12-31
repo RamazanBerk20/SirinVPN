@@ -100,8 +100,9 @@ object Controller {
     private val connections = transitions + setOf("connect_server", "connect_server_with_policy", "connect_saved", "reconnect_server", "resume_server", "join_server", "recover_owner_access")
     /** Finite server or file work that keeps MaintenanceService in the foreground. */
     private val maintenances = transitions + setOf("provision_server","repair_server","uninstall_server","export_server_backup","import_server_backup","export_vps_backup","restore_vps_backup","export_recovery_package","import_recovery_package","inspect_server_network","check_release_update","install_release_update","prepare_vps_baseline","install_vps_baseline","manage_vps_release","save_ssh_login","create_hetzner_server","wait_hetzner_server","delete_hetzner_server","run_scheduled_vps_backup","find_hetzner_server","resolve_install_transaction","abandon_install_transaction","plan_server_operation")
+    // Server sync runs in the background and locks its own small file.
     // The speed test changes nothing on this device, so Disconnect and reconnects need not wait for it.
-    private val readOnlyCommands = setOf("list_servers", "get_connection_preferences", "key_rotation_pending", "preshared_key_rotation_recommended", "server_status", "server_configuration", "membership", "get_ssh_login", "recovery_settings", "dns_blocklist_settings", "alert_settings", "available_endpoint_update", "local_component_update_status", "current_network_profile", "cancel_hetzner_wait", "vps_backup_schedules", "run_speed_test", "get_wifi_policy", "install_transaction_status")
+    private val readOnlyCommands = setOf("list_servers", "get_connection_preferences", "key_rotation_pending", "preshared_key_rotation_recommended", "server_status", "server_configuration", "membership", "get_ssh_login", "recovery_settings", "dns_blocklist_settings", "alert_settings", "available_endpoint_update", "local_component_update_status", "current_network_profile", "cancel_hetzner_wait", "vps_backup_schedules", "run_speed_test", "get_wifi_policy", "install_transaction_status", "sync_servers", "trust_sync_device", "shared_server_code", "dismiss_shared_server")
     private val wifiSettings = setOf("set_wifi_policy", "trust_current_wifi", "forget_trusted_wifi")
     private val settings = wifiSettings + setOf("set_connection_preferences", "android_set_reconnect")
 
@@ -508,7 +509,7 @@ object Controller {
                     if(preferences.getString("active_profile",null)==removed) update.remove("active_profile")
                     update.commit()
                 }
-                if (command in setOf("create_invitation","create_recovery_key","import_recovery_package")) {
+                if (command in setOf("create_invitation","create_recovery_key","import_recovery_package","shared_server_code")) {
                     val protected = JSONObject(response)
                     protected.optJSONObject("ok")?.let { output ->
                         for (key in listOf("code","key")) if (output.has(key)) output.put(key,SecretInputs.remember(output.getString(key),output.optJSONArray("qr_modules"),key))
@@ -539,7 +540,7 @@ object Controller {
             synchronized(this) {
                 if (setting) preferenceTask=Task.None else if (!readOnly) task = Task.None
                 // Renames, removals and restores can change the widget's server name.
-                if (!readOnly) widgetState = ""
+                if (!readOnly || command=="sync_servers") widgetState = ""
                 if (maintenance) {
                     operationState=JSONObject().put("command",command).put("phase",if(JSONObject(result).has("error")) "failed" else "completed")
                     preferences.edit().remove("maintenance").commit()

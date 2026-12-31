@@ -36,6 +36,7 @@ use access::*;
 mod leak_test;
 mod measurement;
 mod metrics;
+mod server_sync;
 mod service_metrics;
 mod speed_test;
 mod status_stream;

@@ -19,6 +19,7 @@
   "rename": {
     "title": "Rename server",
     "description": "The new name is only saved on this device.",
+    "descriptionShared": "The new name also appears on your other devices.",
     "label": "Server name",
     "save": "Save name"
   },
@@ -34,5 +35,30 @@
   "manageHint": "Switch servers in the sidebar. Rename, favorite or maintain them here.",
   "manageHintNarrow": "Switch, rename, favorite or maintain your servers here.",
   "switch": "Switch",
-  "switchTo": "Switch to {{name}}"
+  "switchTo": "Switch to {{name}}",
+  "sync": {
+    "title": "Sync between devices",
+    "summary": "Your own devices share server names and access through a server they both use.",
+    "received": "“{{name}}” arrived from your other device. Add it on the Servers page.",
+    "waiting": "{{device}} is waiting for your approval on the Servers page.",
+    "from": "{{host}} · From {{device}}",
+    "unknownDevice": "your other device",
+    "compareSender": "Check that {{device}} shows this code:",
+    "disconnectFirst": "Disconnect to add this server.",
+    "openError": "Couldn’t open the received server. Try again.",
+    "dismiss": "Dismiss",
+    "state": {
+      "prepare": "Connect to {{name}} once to prepare access for {{device}}.",
+      "deliver": "{{name}} is ready. Connect to a server {{device}} also uses to send it.",
+      "sent": "{{name}} was sent. Add it on {{device}}."
+    },
+    "complete": "Has all the servers you manage.",
+    "stop": "Stop sharing",
+    "lacks": "Doesn’t have: {{names}}",
+    "compareDevice": "Approve only if {{device}} shows this code:",
+    "approve": "Approve device",
+    "ownCode": "This device’s code:",
+    "unsupported": "Update the server software on {{names}} to sync there.",
+    "failed": "Couldn’t sync just now. It will try again."
+  }
 }

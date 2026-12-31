@@ -19,6 +19,7 @@
   "rename": {
     "title": "重命名服务器",
     "description": "新名称仅保存在此设备上。",
+    "descriptionShared": "新名称也会显示在你的其他设备上。",
     "label": "服务器名称",
     "save": "保存名称"
   },
@@ -34,5 +35,30 @@
   "manageHint": "在侧边栏中切换服务器。可在此处重命名、收藏或维护它们。",
   "manageHintNarrow": "在此切换、重命名、收藏或维护你的服务器。",
   "switch": "切换",
-  "switchTo": "切换到 {{name}}"
+  "switchTo": "切换到 {{name}}",
+  "sync": {
+    "title": "设备间同步",
+    "summary": "你自己的设备通过共同使用的服务器共享服务器名称和访问权限。",
+    "received": "“{{name}}”已从你的另一台设备传来。请在“服务器”页面添加。",
+    "waiting": "{{device}} 正在“服务器”页面等待你批准。",
+    "from": "{{host}} · 来自 {{device}}",
+    "unknownDevice": "你的另一台设备",
+    "compareSender": "请确认 {{device}} 显示此代码：",
+    "disconnectFirst": "断开连接后才能添加此服务器。",
+    "openError": "无法打开收到的服务器。请重试。",
+    "dismiss": "忽略",
+    "state": {
+      "prepare": "请连接一次 {{name}}，为 {{device}} 准备访问权限。",
+      "deliver": "{{name}} 已就绪。连接到 {{device}} 也在使用的服务器即可发送。",
+      "sent": "{{name}} 已发送。请在 {{device}} 上添加。"
+    },
+    "complete": "已拥有你管理的所有服务器。",
+    "stop": "停止共享",
+    "lacks": "缺少：{{names}}",
+    "compareDevice": "仅当 {{device}} 显示此代码时才批准：",
+    "approve": "批准设备",
+    "ownCode": "此设备的代码：",
+    "unsupported": "请更新 {{names}} 的服务器软件，以便在那里同步。",
+    "failed": "暂时无法同步，稍后会重试。"
+  }
 }

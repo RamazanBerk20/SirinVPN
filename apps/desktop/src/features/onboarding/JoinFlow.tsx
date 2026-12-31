@@ -14,17 +14,24 @@ const codePlaceholder = "sirin1.…";
 export function JoinFlow({
   onComplete,
   compact = false,
+  initialCode = "",
 }: {
   onComplete: (profile: ServerProfile) => Promise<void>;
   compact?: boolean;
+  /** A code another of this person's devices sent; it is reviewed at once. */
+  initialCode?: string;
 }) {
   const form = useRef<HTMLFormElement>(null);
-  const [code, setCode] = useState("");
+  const [code, setCode] = useState(initialCode);
   const [focusCode, setFocusCode] = useState(false);
   const review = useInvitationReview(code);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [takenName, setTakenName] = useState<string | null>(null);
+
+  // Once, for the code the form opened with; a typed code waits for the button.
+  const reviewInitial = useRef(review.review);
+  useEffect(() => { if (initialCode) void reviewInitial.current(); }, [initialCode]);
 
   useEffect(() => {
     if (!focusCode) return;

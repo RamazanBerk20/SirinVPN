@@ -83,6 +83,17 @@ next run. Older apps ignore the snapshot field and the status's
 `dns_blocklist_enabled`, and newer apps send the report only when
 `/v1/configuration` advertises `device_platforms_enabled`.
 
+## Server sync migration
+
+Server sync keeps `server-sync.json` in `/etc/sirinvpn/authorization` and in the
+app's configuration directory. Neither is a declared state family, and the
+authorization document is unchanged. An older server or app never reads the
+file, and a rollback leaves it unread. VPS backups do not carry it: after a
+restore the apps publish their keys and the server name again, and undelivered
+shares are lost. An access created before a rollback stays an ordinary join
+code that expires by itself. Both servers and both apps need this version
+before a server can reach the other device.
+
 ## Device pair migration
 
 Device pairs are new in `server_authorization`. A schema-8 reader would ignore

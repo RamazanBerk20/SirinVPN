@@ -15,7 +15,7 @@ a file boundary does not change which process owns an operation or its secrets.
 | `features/onboarding/` | SSH provisioning, invitation redemption, encrypted device import |
 | `features/connection/` | Connection state/actions, Home, transport/routing options, metrics, maintenance entry points |
 | `features/devices/` | The Devices page: people and their devices, the add-device wizard and join codes, person and device panels, limits and weekly hours, peer access, pairs, local networks, forwarding; `demoDevices.ts` is the demo's in-memory server |
-| `features/servers/` | The saved-server list, search and picker (sidebar and Servers page) |
+| `features/servers/` | The saved-server list, search and picker (sidebar and Servers page), and sync between a person's devices |
 | `features/settings/` | General settings (language, credential storage, updates), backup, repair, uninstall, key rotation, migration, explicit releases |
 | `features/dns/` | Typed recursive/DoT/DoH and private-record inputs |
 | `platform.ts`, `hooks/useAndroidBack.ts` | Android native bridge selection and platform navigation |
