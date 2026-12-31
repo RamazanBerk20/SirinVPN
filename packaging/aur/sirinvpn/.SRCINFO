@@ -43,8 +43,8 @@ pkgbase = sirinvpn
 	source = sirinvpn-1.0.1.tar.gz::https://github.com/RamazanBerk20/SirinVPN/archive/refs/tags/v1.0.1.tar.gz
 	source = sirinvpn-server-x86_64-1.0.1::https://github.com/RamazanBerk20/SirinVPN/releases/download/v1.0.1/sirinvpn-server-x86_64
 	source = sirinvpn-server-aarch64-1.0.1::https://github.com/RamazanBerk20/SirinVPN/releases/download/v1.0.1/sirinvpn-server-aarch64
-	sha256sums = FILL_FROM_RELEASE
-	sha256sums = FILL_FROM_RELEASE
-	sha256sums = FILL_FROM_RELEASE
+	sha256sums = 9ecb90567ee1a6a0fcfbad2ab6aa588c10f232188fbb9de0475dd1d634fdfb73
+	sha256sums = 9609dc93e5959476a1b5828951e1fd6da85cc6c594c014049cde394104a5b167
+	sha256sums = fb9939854173aade38df1818e33858370567039b360204c46857876ac9535ade
 
 pkgname = sirinvpn
