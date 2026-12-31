@@ -1251,26 +1251,6 @@
           "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
         }
       ]
-    },
-    "pkg:npm/react-remove-scroll-bar@2.3.8": {
-      "package_json_sha256": "e372f857ce05f266137c65293436b5380fec42ac311e6acb9378ed78b98d75d0",
-      "archive_url": "https://registry.npmjs.org/react-remove-scroll-bar/-/react-remove-scroll-bar-2.3.8.tgz",
-      "archive_integrity": "sha512-9r+yi9+mgU33AKcj6IbT9oRCO78WriSj6t/cF8DWBZJ9aOGPOTEDvdUDz1FwKim7QXWwmHqtdHnRJfhAxEG46Q==",
-      "basis": "Exact pnpm-lock integrity verified. Publisher package metadata supplies author attribution and MIT grant; README also declares MIT. Publisher includes no standalone copyright/license file. Standard MIT text is supplemental, not an invented publisher notice.",
-      "files": [
-        {
-          "path": "packaging/third-party/4fdd71a16b6f-NOTICE-publisher-declaration.txt",
-          "name": "NOTICE-publisher-declaration.txt",
-          "sha256": "4fdd71a16b6fc284fc76f1498c754ebd6e65f1a501b8a9a76128911b9366d392",
-          "url": "https://registry.npmjs.org/react-remove-scroll-bar/-/react-remove-scroll-bar-2.3.8.tgz"
-        },
-        {
-          "path": "packaging/third-party/b05785f9f18e-LICENSE-MIT-standard.txt",
-          "name": "LICENSE-MIT-standard.txt",
-          "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
-          "url": "https://raw.githubusercontent.com/spdx/license-list-data/v3.28.0/text/MIT.txt"
-        }
-      ]
     }
   },
   "appimage_notice_review": {
