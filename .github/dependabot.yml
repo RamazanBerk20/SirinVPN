@@ -1,0 +1,70 @@
+# One pull request per ecosystem and week, before Monday's scheduled scan. Security fixes share
+# one pull request too: a fix for a single advisory stays red while the others are still open.
+# Not covered: the Go version and the Gradle lockfile. See docs/dependency-policy.md.
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+      day: sunday
+    # Stay inside the ranges of Cargo.toml.
+    versioning-strategy: lockfile-only
+    groups:
+      updates:
+        patterns: ["*"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+    ignore:
+      # Tauri 2.13 needs GTK 0.19, which drops the reviewed glib backport.
+      - dependency-name: tauri
+        versions: [">=2.13.0"]
+      - dependency-name: tauri-build
+        versions: [">=2.8.0"]
+      # The crate and its npm package must share a minor version.
+      - dependency-name: tauri-plugin-dialog
+        versions: [">=2.8.0"]
+  - package-ecosystem: npm
+    directory: /apps/desktop
+    schedule:
+      interval: weekly
+      day: sunday
+    groups:
+      updates:
+        patterns: ["*"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@tauri-apps/api"
+        versions: [">=2.13.0"]
+      - dependency-name: "@tauri-apps/plugin-dialog"
+        versions: [">=2.8.0"]
+      # From 2.12 the Android template needs Gradle 9 and SDK 37.
+      - dependency-name: "@tauri-apps/cli"
+        versions: [">=2.12.0"]
+  - package-ecosystem: gomod
+    directory: /apps/desktop/android/wireguard
+    schedule:
+      interval: weekly
+      day: sunday
+    groups:
+      updates:
+        patterns: ["*"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: sunday
+    groups:
+      updates:
+        patterns: ["*"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]

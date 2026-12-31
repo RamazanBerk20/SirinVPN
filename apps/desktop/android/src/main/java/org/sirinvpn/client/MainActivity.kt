@@ -59,9 +59,6 @@ class MainActivity : TauriActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        // The generated Tauri class defines this observer but does not attach it.
-        // Use the Activity lifecycle so native plugins release the camera on Home.
-        lifecycle.addObserver(TauriLifecycleObserver)
         // Insets are consumed once at the native boundary, including the IME.
         val root = findViewById<android.view.View>(android.R.id.content)
         root.background = barBackground

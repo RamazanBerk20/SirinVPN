@@ -21,26 +21,19 @@ VERSION = "2.6.0"
 DIGEST = "ca69b3d3cd08f889a49dc0a383122f71cc528b83803671df5fd874d97485b108"
 LICENSES = "MIT,Apache-2.0,BSD-2-Clause,BSD-3-Clause,ISC,MPL-2.0,Unicode-3.0,Unlicense,CC0-1.0,AGPL-3.0-only,Zlib,OpenSSL,BSL-1.0,0BSD,MIT-0,OFL-1.1,BlueOak-1.0.0"
 
-# Reviewed 2026-12-10. Exact IDs AND package versions only, never alias expansion.
+# Reviewed 2026-12-10, updated 2026-12-31. Exact IDs AND package versions only, never alias expansion.
 # Rationale, scope, mitigation and removal criteria: docs/dependency-policy.md.
 REVIEW_UNTIL = datetime.date(2027, 3, 10)
 REVIEWS = {
     "RUSTSEC-2024-0429": ("crates.io", "glib", "0.18.5", "verified backport"),
     "GHSA-wrw7-89jp-8q8g": ("crates.io", "glib", "0.18.5", "verified backport"),
     "RUSTSEC-2024-0370": ("crates.io", "proc-macro-error", "1.0.4", "unmaintained"),
-    "RUSTSEC-2025-0081": ("crates.io", "unic-char-property", "0.9.0", "unmaintained"),
-    "RUSTSEC-2025-0075": ("crates.io", "unic-char-range", "0.9.0", "unmaintained"),
-    "RUSTSEC-2025-0080": ("crates.io", "unic-common", "0.9.0", "unmaintained"),
-    "RUSTSEC-2025-0100": ("crates.io", "unic-ucd-ident", "0.9.0", "unmaintained"),
-    "RUSTSEC-2025-0098": ("crates.io", "unic-ucd-version", "0.9.0", "unmaintained"),
     # Added 2026-10-29: merged into zbus 6, which no stable Tauri notification stack uses yet.
-    "RUSTSEC-2026-0370": ("crates.io", "zvariant", "5.15.0", "unmaintained"),
+    "RUSTSEC-2026-0370": ("crates.io", "zvariant", "5.15.2", "unmaintained"),
     "RUSTSEC-2026-0371": ("crates.io", "zbus_names", "4.3.4", "unmaintained"),
     "RUSTSEC-2026-0372": ("crates.io", "zvariant_derive", "5.15.0", "unmaintained"),
     # 0.10.x keeps its cursor in a separate field; the advisory's inline-cursor buffers start in 0.11.
     "GHSA-qwgh-2vcv-g2f7": ("crates.io", "block-buffer", "0.10.4", "separate cursor field"),
-    # Rechecked 2026-10-29 for the x/net 0.62.0 security update; expiry is unchanged.
-    "GO-2026-5932": ("Go", "golang.org/x/crypto", "0.58.0", "OpenPGP not imported"),
     # Added 2026-12-10: pulled by tauri-utils -> serde_with 3.22.0.
     "RUSTSEC-2026-0543": ("crates.io", "chrono", "0.4.45", "unmaintained"),
     # Added 2026-12-10: AVX-512 backend in 4.1.3 requires nightly rustc; repo pins stable 1.97.1.
