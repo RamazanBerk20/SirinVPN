@@ -75,8 +75,10 @@ as 1.0.0.
   sync with scripted servers, including altered codes and false senders.
 - **Android:** the release build was started in an emulator, and its update check
   verified the published 1.0.0 release.
-- **Not tested:** server sync between real devices and VPSes, and QR scanning and
-  a VPN connection on a phone with this build.
+- **Real devices:** the maintainer tried these builds on an Arch-based Linux
+  desktop and an Android phone with two VPSes: connecting, scanning a QR code,
+  repairing a VPS and syncing a server between the two devices. Other
+  distributions, phones and longer use were not tested.
 - **Windows:** compiled in CI, not packaged for this release.
 - **Translations:** Turkish was written by a person; the other eight
   non-English languages are machine translations awaiting review by native
