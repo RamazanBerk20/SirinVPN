@@ -31,24 +31,10 @@ impl HetznerClient {
             .connect_timeout(Duration::from_secs(10))
             .timeout(Duration::from_secs(60))
             .user_agent("SirinVPN");
-        // rustls-native-certs does not read Android's trust store.
         #[cfg(target_os = "android")]
-        for directory in [
-            "/apex/com.android.conscrypt/cacerts",
-            "/system/etc/security/cacerts",
-        ] {
-            let roots = std::fs::read_dir(directory)
-                .into_iter()
-                .flatten()
-                .flatten()
-                .filter_map(|entry| std::fs::read(entry.path()).ok())
-                .filter_map(|pem| reqwest::Certificate::from_pem(&pem).ok())
-                .collect::<Vec<_>>();
-            if !roots.is_empty() {
-                for root in roots {
-                    builder = builder.add_root_certificate(root);
-                }
-                break;
+        for pem in sirinvpn_platform::android_root_certificates() {
+            if let Ok(root) = reqwest::Certificate::from_pem(&pem) {
+                builder = builder.add_root_certificate(root);
             }
         }
         let http = builder

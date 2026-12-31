@@ -522,8 +522,10 @@ pub extern "system" fn Java_org_sirinvpn_client_Native_initialize(
             object: env.new_global_ref(platform)?,
         });
         sirinvpn_core::install_android_secret_store(Box::new(AndroidSecrets(platform.clone())))?;
-        let paths = ClientPaths::under(directory.into());
-        sirinvpn_platform::files::create_private_directory(&paths.configuration_directory)?;
+        // Android names this folder through the /data/user/0 link; downloads refuse linked paths.
+        let directory = std::path::PathBuf::from(directory);
+        sirinvpn_platform::files::create_private_directory(&directory)?;
+        let paths = ClientPaths::under(directory.canonicalize()?);
         let executor = tokio::runtime::Builder::new_multi_thread()
             .worker_threads(2)
             .enable_all()

@@ -218,7 +218,8 @@ pub async fn fetch_public_file(url: &str, maximum_bytes: u64) -> Result<Vec<u8>,
 }
 
 fn secure_client_builder() -> reqwest::ClientBuilder {
-    Client::builder()
+    #[allow(unused_mut)]
+    let mut builder = Client::builder()
         .https_only(true)
         .redirect(reqwest::redirect::Policy::none())
         .retry(reqwest::retry::never())
@@ -231,7 +232,14 @@ fn secure_client_builder() -> reqwest::ClientBuilder {
         .connect_timeout(CONNECT_TIMEOUT)
         .read_timeout(READ_TIMEOUT)
         .timeout(REQUEST_TIMEOUT)
-        .user_agent(USER_AGENT)
+        .user_agent(USER_AGENT);
+    #[cfg(target_os = "android")]
+    for pem in sirinvpn_platform::android_root_certificates() {
+        if let Ok(root) = reqwest::Certificate::from_pem(&pem) {
+            builder = builder.add_root_certificate(root);
+        }
+    }
+    builder
 }
 
 /// The one place a source picks its client: only the built-in source may follow redirects.
