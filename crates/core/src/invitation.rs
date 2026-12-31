@@ -863,4 +863,4 @@ fn unix_time() -> u64 {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

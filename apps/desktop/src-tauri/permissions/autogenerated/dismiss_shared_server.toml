@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-dismiss-shared-server"
+description = "Enables the dismiss_shared_server command without any pre-configured scope."
+commands.allow = ["dismiss_shared_server"]
+
+[[permission]]
+identifier = "deny-dismiss-shared-server"
+description = "Denies the dismiss_shared_server command without any pre-configured scope."
+commands.deny = ["dismiss_shared_server"]

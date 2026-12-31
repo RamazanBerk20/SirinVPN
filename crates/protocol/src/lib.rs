@@ -22,6 +22,11 @@ pub use endpoints::{
     EndpointDescriptor, EndpointHandoff, EndpointIdentity, MAX_ALTERNATE_ENDPOINT_HOSTS,
     valid_alternate_endpoint_hosts,
 };
+mod server_sync;
+pub use server_sync::{
+    MAX_SEALED_SHARE_BYTES, MAX_SERVER_SHARE_SECONDS, ServerNameRequest, ServerShare,
+    ServerShareRequest, ServerSyncDevice, ServerSyncKeyRequest, ServerSyncSnapshot,
+};
 mod split_dns;
 mod subnet_routes;
 use dns::*;
@@ -220,6 +225,7 @@ uuid_identifier!(DeviceId);
 uuid_identifier!(InvitationId);
 uuid_identifier!(RecoveryId);
 uuid_identifier!(KeyRotationId);
+uuid_identifier!(ServerShareId);
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct ServerEndpoint {

@@ -19,6 +19,7 @@
   "rename": {
     "title": "Renommer le serveur",
     "description": "Le nouveau nom n’est enregistré que sur cet appareil.",
+    "descriptionShared": "Le nouveau nom apparaît aussi sur vos autres appareils.",
     "label": "Nom du serveur",
     "save": "Enregistrer le nom"
   },
@@ -34,5 +35,30 @@
   "manageHint": "Changez de serveur dans la barre latérale. Renommez-les, mettez-les en favori ou entretenez-les ici.",
   "manageHintNarrow": "Changez, renommez, mettez en favori ou entretenez vos serveurs ici.",
   "switch": "Changer",
-  "switchTo": "Passer à {{name}}"
+  "switchTo": "Passer à {{name}}",
+  "sync": {
+    "title": "Synchroniser les appareils",
+    "summary": "Vos appareils partagent les noms et les accès des serveurs via un serveur qu’ils utilisent tous les deux.",
+    "received": "« {{name}} » est arrivé de votre autre appareil. Ajoutez-le sur la page Serveurs.",
+    "waiting": "{{device}} attend votre approbation sur la page Serveurs.",
+    "from": "{{host}} · Depuis {{device}}",
+    "unknownDevice": "votre autre appareil",
+    "compareSender": "Vérifiez que {{device}} affiche ce code :",
+    "disconnectFirst": "Déconnectez-vous pour ajouter ce serveur.",
+    "openError": "Impossible d’ouvrir le serveur reçu. Réessayez.",
+    "dismiss": "Ignorer",
+    "state": {
+      "prepare": "Connectez-vous une fois à {{name}} pour préparer l’accès de {{device}}.",
+      "deliver": "{{name}} est prêt. Pour l’envoyer, connectez-vous à un serveur que {{device}} utilise aussi.",
+      "sent": "{{name}} a été envoyé. Ajoutez-le sur {{device}}."
+    },
+    "complete": "Possède tous les serveurs que vous gérez.",
+    "stop": "Arrêter le partage",
+    "lacks": "Serveurs manquants : {{names}}",
+    "compareDevice": "Approuvez seulement si {{device}} affiche ce code :",
+    "approve": "Approuver l’appareil",
+    "ownCode": "Code de cet appareil :",
+    "unsupported": "Mettez à jour le logiciel serveur de {{names}} pour y synchroniser.",
+    "failed": "Synchronisation impossible pour le moment. Nouvel essai à venir."
+  }
 }

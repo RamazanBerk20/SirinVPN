@@ -197,6 +197,23 @@ pub(super) fn management_router(state: AppState) -> Router {
             get(super::alerts::settings_handler).put(super::alerts::update_handler),
         )
         .route("/v1/alerts/test", post(super::alerts::test_handler))
+        .route("/v1/server-sync", get(super::server_sync::snapshot_handler))
+        .route(
+            "/v1/server-sync/key",
+            axum::routing::put(super::server_sync::key_handler),
+        )
+        .route(
+            "/v1/server-sync/name",
+            axum::routing::put(super::server_sync::name_handler),
+        )
+        .route(
+            "/v1/server-sync/shares",
+            post(super::server_sync::share_handler),
+        )
+        .route(
+            "/v1/server-sync/shares/{share_id}",
+            delete(super::server_sync::delete_share_handler),
+        )
         .route("/v1/ownership", patch(transfer_ownership_handler))
         .route("/v1/key-rotations", post(prepare_key_rotation_handler))
         .route(

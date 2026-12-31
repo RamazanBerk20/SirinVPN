@@ -82,6 +82,36 @@
   display: grid;
   gap: 12px;
 }
+.server-sync {
+  margin-top: 24px;
+}
+.server-sync-row {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 14px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.server-sync-row h3 {
+  margin: 0;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.server-sync-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+.server-sync code {
+  display: block;
+  margin-top: 4px;
+  color: var(--text);
+  font-size: 1rem;
+}
+.server-sync-own {
+  margin-top: 16px;
+}
 .collection-row {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) 44px;

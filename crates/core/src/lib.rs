@@ -30,6 +30,7 @@ pub use recovery::{
 mod secrets;
 mod server_backup;
 mod server_operation;
+mod server_sync;
 mod store;
 mod vps_backup_schedule;
 
@@ -76,6 +77,11 @@ pub use server_backup::{
     validate_server_backup_password, write_encrypted_server_backup,
 };
 pub use server_operation::{ServerOperationError, ServerOperationLock};
+pub use server_sync::{
+    PendingServer, PendingState, ServerSyncError, ServerSyncOverview, SharedServer, SyncDevice,
+    dismiss_shared_server, server_sync_overview, set_sync_device_trust, shared_server_code,
+    sync_servers,
+};
 pub use store::{ProfileStore, ProfileStoreError};
 pub use vps_backup_schedule::{
     MAX_VPS_BACKUP_INTERVAL_DAYS, MAX_VPS_BACKUPS_KEPT, VPS_BACKUP_RETRY_SECONDS, VpsBackupFailure,

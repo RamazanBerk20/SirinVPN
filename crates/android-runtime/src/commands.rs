@@ -179,6 +179,26 @@ pub async fn dispatch(
             )?;
             return Ok(Value::Null);
         }
+        "sync_servers" if args["serverId"].is_null() => {
+            return encode(sirinvpn_core::server_sync_overview(&runtime.paths)?);
+        }
+        "trust_sync_device" => {
+            let trusted = args["trusted"]
+                .as_bool()
+                .context("Missing or invalid field")?;
+            sirinvpn_core::set_sync_device_trust(&runtime.paths, text(&args, "key")?, trusted)?;
+            return Ok(Value::Null);
+        }
+        // Controller.kt keeps this code native-side, like a created invitation's.
+        "shared_server_code" => {
+            let code =
+                sirinvpn_core::shared_server_code(&runtime.paths, text(&args, "id")?.parse()?)?;
+            return Ok(json!({"code": code.as_str()}));
+        }
+        "dismiss_shared_server" => {
+            sirinvpn_core::dismiss_shared_server(&runtime.paths, text(&args, "id")?.parse()?)?;
+            return Ok(Value::Null);
+        }
         "get_connection_preferences" => {
             return encode(
                 preferences(runtime)
@@ -437,6 +457,14 @@ pub async fn dispatch(
                 }
             }
             encode(status)
+        }
+        "sync_servers" => {
+            let failed = sirinvpn_core::sync_servers(&runtime.paths, &client, p.id)
+                .await
+                .is_err();
+            let mut overview = sirinvpn_core::server_sync_overview(&runtime.paths)?;
+            overview.failed = failed;
+            encode(overview)
         }
         "server_configuration" => encode(client.configuration().await?),
         "preshared_key_rotation_recommended" => {

@@ -59,6 +59,11 @@ const internals = {
       case "test_notification": return;
       case "list_servers": return window.__sirinScenario === "onboarding" ? [] : window.__sirinProfiles || [profile];
       case "update_server_presentation": if (args.name !== null) profile.name = args.name; if (args.favorite !== null) profile.favorite = args.favorite; return;
+      // Set __sirinServerSync for a received server or a device waiting for approval.
+      case "sync_servers": return structuredClone(window.__sirinServerSync || { code: "04821 77310 95526 18043", devices: [], incoming: [], unsupported: [], failed: false });
+      case "trust_sync_device": for (const device of window.__sirinServerSync?.devices || []) if (device.key === args.key) device.trusted = args.trusted; return;
+      case "shared_server_code": return { code: "sirin1.fixture" };
+      case "dismiss_shared_server": if (window.__sirinServerSync) window.__sirinServerSync.incoming = window.__sirinServerSync.incoming.filter((server) => server.id !== args.id); return;
       case "local_status": if (window.__sirinLocalFails) throw new Error("Local status unavailable"); return { ...local(), ...(window.__sirinLocalOverride || {}) };
       case "subscribe_local_status": {
         let sequence = 0;

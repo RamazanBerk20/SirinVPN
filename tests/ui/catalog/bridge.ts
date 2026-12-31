@@ -137,6 +137,9 @@ export class CatalogBridge {
       case 'restoreVpsBackup':return{profile:D.clone(D.profile),server_id:D.id,server_name:D.profile.name,events:[],network_preflight:D.clone(D.networkPreflight),artifact_sha256:'a'.repeat(64),dns_upstream:{mode:'recursive'},private_dns_records:[],replaced_existing_installation:false,server_identity_fingerprint:D.fingerprint};
       case 'removeServer':case 'uninstallServer':s.profiles=[];return;
       case 'updateServerPresentation':s.profiles[0].name=args[1]??s.profiles[0].name;s.profiles[0].favorite=args[2]??s.profiles[0].favorite;return;
+      case 'syncServers':return D.clone(s.serverSync??{code:'04821 77310 95526 18043',devices:[],incoming:[],unsupported:[],failed:false});
+      case 'trustSyncDevice':case 'dismissSharedServer':return;
+      case 'sharedServerCode':return{code:'sirin1.SCREENSHOT-EXAMPLE'};
       case 'rotateDeviceKeys':s.pendingRotation=false;return{profile:D.clone(D.profile),server_id:D.id,device_id:D.deviceId,identity_fingerprint:D.fingerprint,reconnected:true};
       case 'createEndpointUpdate':return{code:'sirm1.'+'SIGNED-EXAMPLE-'.repeat(45),host:'new-vps.example.com',generation:2,server_id:D.id,previous_endpoint:D.clone(D.profile.endpoint),endpoint:{host:'new-vps.example.com',wireguard_port:51820},server_name:D.profile.name};
       case 'publishEndpointUpdate':case 'applyEndpointUpdate':return{profile:{...D.clone(D.profile),endpoint:{...D.profile.endpoint,host:'new-vps.example.com'}},reconnected:true,transport:'direct_udp'};

@@ -27,7 +27,7 @@ pub(super) fn client_with_timeout(
     ManagementClient::with_timeout(&profile, &owner.secret, timeout).unwrap()
 }
 
-pub(super) fn certificate() -> (rcgen::Certificate, KeyPair) {
+pub(crate) fn certificate() -> (rcgen::Certificate, KeyPair) {
     let key = KeyPair::generate_for(&PKCS_ED25519).unwrap();
     let cert = CertificateParams::new(vec!["127.0.0.1".into()])
         .unwrap()
@@ -264,16 +264,32 @@ async fn scripted_vps(
     key: KeyPair,
     routes: Vec<(&'static str, String)>,
 ) -> (String, Arc<std::sync::Mutex<Vec<String>>>) {
+    let seen = Arc::new(std::sync::Mutex::new(Vec::new()));
+    let log = seen.clone();
+    let url = answering_vps(cert, key, move |request, _| {
+        log.lock().unwrap().push(request.to_owned());
+        let reply = routes.iter().find(|(route, _)| *route == request);
+        Some(reply.map_or_else(String::new, |(_, reply)| reply.clone()))
+    })
+    .await;
+    (url, seen)
+}
+
+/// Answers every request with what `answer` returns for its "METHOD path" and body, or 404.
+pub(crate) async fn answering_vps(
+    cert: rcgen::Certificate,
+    key: KeyPair,
+    answer: impl Fn(&str, &[u8]) -> Option<String> + Send + Sync + 'static,
+) -> String {
     use tokio::io::{AsyncBufReadExt, BufReader};
     let acceptor = tls_acceptor(cert, key);
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let address = listener.local_addr().unwrap();
     let url = format!("https://{address}");
-    let seen = Arc::new(std::sync::Mutex::new(Vec::new()));
-    let log = seen.clone();
+    let answer = Arc::new(answer);
     tokio::spawn(async move {
         while let Ok((stream, _)) = listener.accept().await {
-            let (acceptor, routes, log) = (acceptor.clone(), routes.clone(), log.clone());
+            let (acceptor, answer) = (acceptor.clone(), answer.clone());
             tokio::spawn(async move {
                 let Ok(tls) = acceptor.accept(stream).await else {
                     return;
@@ -291,15 +307,17 @@ async fn scripted_vps(
                         }
                         line.clear();
                     }
-                    tls.read_exact(&mut vec![0; length]).await.unwrap();
-                    let request = request.rsplit_once(' ').unwrap().0.to_owned();
-                    let reply = routes
-                        .iter()
-                        .find(|(route, _)| *route == request)
-                        .map_or("", |(_, reply)| reply.as_str());
-                    log.lock().unwrap().push(request);
+                    let mut body = vec![0; length];
+                    tls.read_exact(&mut body).await.unwrap();
+                    let reply = answer(request.rsplit_once(' ').unwrap().0, &body);
+                    let status = if reply.is_some() {
+                        "200 OK"
+                    } else {
+                        "404 Not Found"
+                    };
+                    let reply = reply.unwrap_or_default();
                     let response = format!(
-                        "HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n{reply}",
+                        "HTTP/1.1 {status}\r\nContent-Length: {}\r\n\r\n{reply}",
                         reply.len()
                     );
                     if tls.get_mut().write_all(response.as_bytes()).await.is_err() {
@@ -309,7 +327,14 @@ async fn scripted_vps(
             });
         }
     });
-    (url, seen)
+    url
+}
+
+/// A client for `url`, whose path tells an `answering_vps` which device is calling.
+pub(crate) fn client_at(certificate: &str, url: String) -> ManagementClient {
+    let mut client = client(certificate);
+    client.base_url = url;
+    client
 }
 
 #[tokio::test]

@@ -7,6 +7,7 @@ import { usePendingCommand } from "./features/connection/connectionCommands";
 import { connectionView, type ConnectionView } from "./features/connection/connectionView";
 import { DesktopTitleBar } from "./components/DesktopTitleBar";
 import { SEARCH_THRESHOLD, ServerCollection } from "./features/servers/ServerCollection";
+import { useServerSync } from "./features/servers/useServerSync";
 import type { SettingsCategory } from "./features/settings/SettingsLayout";
 import type { SetupNext } from "./features/onboarding/SetupFlow";
 import { DialogContent } from "./components/DialogContent";
@@ -77,7 +78,8 @@ function AppContent() {
   const pendingCommand = usePendingCommand();
   const [settingsCategory, setSettingsCategory] =
     useState<SettingsCategory>("general");
-  const [addMode, setAddMode] = useState<"provision" | "backup" | undefined>();
+  const [addMode, setAddMode] = useState<"provision" | "backup" | "join" | undefined>();
+  const [addCode, setAddCode] = useState<string | undefined>();
   const [addOpen, setAddOpen] = useState(false);
   const [appSettingsOpen, setAppSettingsOpen] = useState(false);
   const [trayRequest, setTrayRequest] = useState<DesktopNavigation | null>(
@@ -89,6 +91,7 @@ function AppContent() {
   const setSelectedId = useCallback((id: string) => dispatch({ type: "select", id }), []);
   const { localStatus, serverStatus, refreshStatus, freshness, trafficUpdates } =
     useDesktopStatus(clientPlatform, setServers);
+  const serverSync = useServerSync(servers.length > 0, localStatus.state === "connected" ? localStatus.server_id ?? null : null, setServers);
 
   /** `select` picks a server once the list is read, such as the one just added. */
   const loadServers = useCallback(async (select?: string) => {
@@ -137,6 +140,7 @@ function AppContent() {
   const handleServerAdded = async (profile: ServerProfile, next?: SetupNext) => {
     await loadServers(profile.id);
     setAddOpen(false);
+    setAddCode(undefined);
     if (next === "recovery") openSettings("recovery");
     else setPage("home");
   };
@@ -323,7 +327,7 @@ function AppContent() {
             aria-current={page === "servers" ? "page" : undefined} onClick={() => setPage("servers")}>
             {t("app.sidebar.manage")}
           </button>
-          <Dialog.Root open={addOpen} onOpenChange={(open) => { if (open || confirmNavigation()) setAddOpen(open); }}>
+          <Dialog.Root open={addOpen} onOpenChange={(open) => { if (open || confirmNavigation()) { setAddOpen(open); if (!open) setAddCode(undefined); } }}>
             <Dialog.Trigger asChild>
               <button
                 className="icon-button"
@@ -340,6 +344,7 @@ function AppContent() {
                   onAdded={handleServerAdded}
                   compact
                   initialMode={addMode}
+                  initialCode={addCode}
                 />
               </DialogContent>
             </Dialog.Portal>
@@ -404,7 +409,14 @@ function AppContent() {
                 setAddMode(undefined);
                 setAddOpen(true);
               }}
-              onChanged={loadServers}
+              onChanged={async () => { await loadServers(); void serverSync.sync(); }}
+              sync={serverSync.overview}
+              onSyncChanged={serverSync.sync}
+              onAddShared={(code) => {
+                setAddMode("join");
+                setAddCode(code);
+                setAddOpen(true);
+              }}
             />
           )}
           {loadError ? <InlineError message={loadError} /> : null}

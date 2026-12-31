@@ -612,6 +612,21 @@ export interface WireGuardDeviceResult {
   qr_svg: string;
 }
 
+/** Server sync between one person's devices, as this device last saw it. */
+export interface ServerSyncOverview {
+  /** This device's code, compared on the other one; null before the first sync. */
+  code: string | null;
+  devices: {
+    key: string; name: string; code: string; trusted: boolean;
+    /** Servers this device manages that the other one lacks, and the next step for each. */
+    missing: { server_id: string; state: "prepare" | "deliver" | "sent" }[];
+  }[];
+  incoming: { id: string; name: string; host: string; sender_name: string; sender_code: string | null; expires_at_unix: number }[];
+  /** Servers whose VPS has no server sync yet. */
+  unsupported: string[];
+  failed: boolean;
+}
+
 export interface InvitationResult {
   invitation_id: string;
   expires_at_unix: number;

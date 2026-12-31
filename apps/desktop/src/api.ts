@@ -33,6 +33,7 @@ import type {
   ServerBackupResult,
   ServerProfile,
   ServerRestoreResult,
+  ServerSyncOverview,
   ServerStatus,
   ServerStatusEvent,
   TransportPreference,
@@ -127,6 +128,11 @@ export const api = {
     favorite: boolean | null,
   ) => invoke<void>("update_server_presentation", { serverId, name, favorite }),
   listServers: () => invoke<ServerProfile[]>("list_servers"),
+  /** Exchanges with the connected server first; null only reads what this device already knows. */
+  syncServers: (serverId: string | null) => invoke<ServerSyncOverview>("sync_servers", { serverId }),
+  trustSyncDevice: (key: string, trusted: boolean) => invoke<void>("trust_sync_device", { key, trusted }),
+  sharedServerCode: (id: string) => invoke<{ code: string }>("shared_server_code", { id }),
+  dismissSharedServer: (id: string) => invoke<void>("dismiss_shared_server", { id }),
   probeHostKey: (host: string, port: number) =>
     invoke<string>("probe_host_key", { input: { host, port } }),
   inspectSshHost: (host: string, port: number) =>
