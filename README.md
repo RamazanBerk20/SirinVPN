@@ -221,7 +221,7 @@ development server alone does not install them.
 
 ### Android
 
-Android builds require JDK 17, Android SDK 36, NDK `30.0.16248370`, Go 1.27.4,
+Android builds require JDK 17, Android SDK 36, NDK `30.0.16248370`, Go 1.27.5,
 the Android Rust targets, and both bundled VPS server payloads. Follow the
 [Android build guide](docs/android/build-and-test.md) to prepare those inputs.
 With them in place:

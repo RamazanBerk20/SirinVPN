@@ -1,7 +1,8 @@
 name: Dependency advisories and licenses
 # Commits that change dependency inputs must scan clean. New advisories against
 # unchanged dependencies are the weekly scan's job, so they do not fail every
-# unrelated commit until the lockfile is updated.
+# unrelated commit until the lockfile is updated. GitHub ignores `paths` for tags,
+# so `branches` keeps a release tag from scanning a commit that was already scanned.
 on:
   pull_request:
     paths:
@@ -19,6 +20,7 @@ on:
       - 'scripts/record-evidence.py'
       - '.github/workflows/dependencies.yml'
   push:
+    branches: ['**']
     paths:
       - '**/Cargo.toml'
       - 'Cargo.lock'
